@@ -2,10 +2,10 @@
 
 Shamba Zetu must open and save a record instantly on an entry-level Android phone with 2 GB of RAM. These budgets are enforced by `npm run check:size` in CI, or checked by hand before each release.
 
-| Measure | Budget | Check | Today (v0.1) |
+| Measure | Budget | Check | Today (v0.2) |
 | --- | --- | --- | --- |
-| JavaScript on first load | under 50 KB gzip | `npm run check:size` (CI) | about 14 KB |
-| Whole app cached for offline | under 250 KB gzip | `npm run check:size` (CI) | about 16 KB |
+| JavaScript on first load | under 50 KB gzip | `npm run check:size` (CI) | about 15 KB |
+| Whole app cached for offline | under 250 KB gzip | `npm run check:size` (CI) | about 19 KB |
 | Ready to use on a slow phone | under 3 s | Lighthouse mobile test (slows the CPU 4 times) | not measured yet |
 | Memory while recording | under 50 MB JS heap | Chrome DevTools on a real 2 GB phone, each release | not measured yet |
 

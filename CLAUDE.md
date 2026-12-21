@@ -4,7 +4,7 @@ Shamba Zetu is an offline-first farm records app for smallholder farmers in Keny
 
 ## Hard rules
 
-- **Stay inside the performance budget** in `docs/performance-budget.md`. `npm run check:size` must pass. Today the app is about 14 KB of gzipped JavaScript; treat every KB as a cost to the farmer.
+- **Stay inside the performance budget** in `docs/performance-budget.md`. `npm run check:size` must pass. Today the app is about 15 KB of gzipped JavaScript; treat every KB as a cost to the farmer.
 - **No new runtime dependency** without a written reason in the PR: what it does, its gzipped size, and why 50 lines of our own code won't do. Never add a UI kit, chart library, date library, state library, CSS framework or web font.
 - **Offline first.** Nothing on the record-and-save path may touch the network. Network features (Google Sheet backup, sync) load only when the farmer taps them.
 - **Farmer owns the data.** Records live in IndexedDB on the phone. No analytics, no tracking, no third-party scripts.

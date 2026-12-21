@@ -4,11 +4,13 @@ Free, open-source farm records for smallholder farmers. Shamba Zetu installs fro
 
 Built by [ITEDA Solutions](https://github.com/ITEDA-Solutions). Licensed under the [GNU AGPL-3.0](LICENSE).
 
-## What it does today (v0.1)
+## What it does today (v0.2)
 
 - Record milk (per milking session), feed, animal events and expenses.
 - Home totals: milk for the last 7 days and feed cost this month.
 - Dashboard: milk and feed per day for 30 days, and the 10 newest expenses.
+- My records: the last 60 days of each log, with two-tap delete to fix a mistake.
+- An Install button, a weekly backup reminder, and the phone's Back button returns to the home screen.
 - Save a full backup (JSON) or each log as a spreadsheet (CSV), through the phone's share menu.
 - Import a backup, or a CSV tab exported from the original Shamba Zetu Google Sheet.
 - English and Kiswahili (Kiswahili text still needs review by a native speaker).
@@ -17,7 +19,7 @@ Coming next: backup to the farmer's own Google Sheet (`drive.file` scope only), 
 
 ## For farmers
 
-Open the Shamba Zetu link in Chrome, tap **Install** (or **Add to Home screen**), and start recording. No account or sign-in is needed.
+Open https://iteda-solutions.github.io/shamba-zetu/ in Chrome, tap **Open and install the app**, then **Install the app** (or **Add to Home screen** in the Chrome menu), and start recording. No account or sign-in is needed. Step-by-step guide in English and Kiswahili: [docs/install-guide.md](docs/install-guide.md).
 
 ## For developers
 

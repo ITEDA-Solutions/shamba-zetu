@@ -1,4 +1,4 @@
-import { allRecords, mergeRecords } from '../../db/db';
+import { allRecords, mergeRecords, setMeta } from '../../db/db';
 import { SCHEMA_VERSION, type FarmRecord, type RecordType } from '../../records/types';
 import { fromCsv, toCsv } from './csv';
 
@@ -31,6 +31,7 @@ export async function exportJson(): Promise<number> {
   const records = await collect();
   const body = JSON.stringify({ format: 'shamba-zetu', schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), records });
   await deliver(new File([body], `shamba-zetu-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' }));
+  await setMeta('lastBackup', new Date().toISOString());
   return records.length;
 }
 

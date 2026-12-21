@@ -2,6 +2,9 @@
 import { defineConfig, type Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string };
 
 /**
  * Emits a tiny service worker that precaches every file of the build.
@@ -39,6 +42,7 @@ export default defineConfig({
   base: './',
   publicDir: 'public',
   plugins: [preact(), serviceWorker()],
+  define: { __APP_VERSION__: JSON.stringify(version) },
   build: {
     outDir: '../dist/app',
     emptyOutDir: true,

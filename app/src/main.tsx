@@ -1,6 +1,7 @@
 import { render } from 'preact';
 import { App } from './app';
 import { setLang, getLang } from './i18n/i18n';
+import './install/install';
 import './styles.css';
 
 setLang(getLang());
