@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ITEDA-Solutions/shamba-zetu/schema/expense.schema.json",
+  "title": "Expense record",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "type": "object",
+  "required": ["category", "description", "amountKes"],
+  "properties": {
+    "type": { "const": "expense" },
+    "category": { "enum": ["Vet", "Labor", "Transport", "Utilities", "Other"] },
+    "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "amountKes": { "type": "number", "minimum": 0 }
+  }
+}

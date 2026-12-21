@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ITEDA-Solutions/shamba-zetu/schema/animal.schema.json",
+  "title": "Animal event",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "type": "object",
+  "required": ["animal", "eventType"],
+  "properties": {
+    "type": { "const": "animal" },
+    "animal": { "type": "string", "minLength": 1, "maxLength": 100, "description": "Animal name or tag." },
+    "eventType": { "enum": ["Birth", "Death", "Sale", "Purchase", "Illness", "Vaccination"] },
+    "details": { "type": "string", "maxLength": 500 },
+    "amountKes": { "type": ["number", "null"], "minimum": 0, "description": "Cost or revenue, optional." }
+  }
+}

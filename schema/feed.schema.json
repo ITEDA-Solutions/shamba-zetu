@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ITEDA-Solutions/shamba-zetu/schema/feed.schema.json",
+  "title": "Feed record",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "type": "object",
+  "required": ["feedType", "quantityKg", "costKes"],
+  "properties": {
+    "type": { "const": "feed" },
+    "feedType": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "quantityKg": { "type": "number", "exclusiveMinimum": 0 },
+    "costKes": { "type": "number", "minimum": 0 },
+    "notes": { "type": "string", "maxLength": 500 }
+  }
+}

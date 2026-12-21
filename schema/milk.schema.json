@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ITEDA-Solutions/shamba-zetu/schema/milk.schema.json",
+  "title": "Milk record",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "type": "object",
+  "required": ["session", "litres"],
+  "properties": {
+    "type": { "const": "milk" },
+    "session": { "enum": ["Morning", "Afternoon", "Evening"] },
+    "litres": { "type": "number", "exclusiveMinimum": 0 },
+    "notes": { "type": "string", "maxLength": 500 }
+  }
+}

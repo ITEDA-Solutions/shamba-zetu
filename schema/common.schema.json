@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ITEDA-Solutions/shamba-zetu/schema/common.schema.json",
+  "title": "Shamba Zetu sync fields",
+  "description": "Fields every Shamba Zetu record carries, so copies on a phone, a Sheet or a file merge without duplicates. The newest updatedAt wins per id.",
+  "type": "object",
+  "required": ["id", "type", "date", "createdAt", "updatedAt", "deleted", "deviceId", "schemaVersion"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "type": { "enum": ["milk", "feed", "animal", "expense"] },
+    "date": { "type": "string", "format": "date", "description": "The farm day the record is about, YYYY-MM-DD." },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "deleted": { "type": "boolean", "description": "Soft delete, so deletions travel to backups." },
+    "deviceId": { "type": "string" },
+    "schemaVersion": { "const": 1 }
+  }
+}

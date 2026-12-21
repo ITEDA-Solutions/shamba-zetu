@@ -1,0 +1,168 @@
+// Plain dictionaries: no i18n library, nothing loaded at runtime beyond this file.
+// Kiswahili strings are a first draft and need review by a native speaker before release.
+
+export type Lang = 'en' | 'sw';
+
+const en = {
+  'app.tagline': 'Your farm records, on your phone',
+  'nav.home': 'Home',
+  'nav.milk': '+ Milk',
+  'nav.feed': '+ Feed',
+  'nav.animal': '+ Animal event',
+  'nav.expense': '+ Expense',
+  'nav.dashboard': 'Dashboard',
+  'nav.backup': 'Backup and files',
+  'home.weekMilk': 'Milk, last 7 days',
+  'home.monthFeed': 'Feed cost, this month',
+  'home.hint': 'Choose what to record. Records stay on this phone, even with no network.',
+  'field.date': 'Date',
+  'field.session': 'Milking session',
+  'field.litres': 'Litres',
+  'field.notes': 'Notes (optional)',
+  'field.feedType': 'Feed type',
+  'field.feedTypeHint': 'e.g. Dairy meal, hay',
+  'field.quantityKg': 'Quantity (kg)',
+  'field.costKes': 'Cost (KES)',
+  'field.animal': 'Animal name or ID',
+  'field.eventType': 'Event',
+  'field.details': 'Details',
+  'field.amountKesOptional': 'Cost or revenue (KES, optional)',
+  'field.category': 'Category',
+  'field.description': 'Description',
+  'field.amountKes': 'Amount (KES)',
+  'opt.Morning': 'Morning',
+  'opt.Afternoon': 'Afternoon',
+  'opt.Evening': 'Evening',
+  'opt.Birth': 'Birth',
+  'opt.Death': 'Death',
+  'opt.Sale': 'Sale',
+  'opt.Purchase': 'Purchase',
+  'opt.Illness': 'Illness',
+  'opt.Vaccination': 'Vaccination',
+  'opt.Vet': 'Vet',
+  'opt.Labor': 'Labour',
+  'opt.Transport': 'Transport',
+  'opt.Utilities': 'Utilities',
+  'opt.Other': 'Other',
+  'title.milk': 'Milk production',
+  'title.feed': 'Feed record',
+  'title.animal': 'Animal event',
+  'title.expense': 'Farm expense',
+  'action.save': 'Save',
+  'action.saving': 'Saving…',
+  'action.back': 'Back to home',
+  'saved': 'Saved on this phone.',
+  'dash.milk30': 'Milk per day, last 30 days (litres)',
+  'dash.feed30': 'Feed per day, last 30 days (kg)',
+  'dash.expenses': 'Recent expenses',
+  'dash.none': 'No expenses recorded yet.',
+  'backup.title': 'Backup and files',
+  'backup.why': 'Your records live on this phone. Save a copy often, so a lost phone does not lose your records.',
+  'backup.json': 'Save full backup (JSON)',
+  'backup.csv': 'Save as spreadsheet (CSV)',
+  'backup.import': 'Open a backup or spreadsheet file',
+  'backup.imported': 'Imported {added} records. Skipped {skipped}.',
+  'backup.exported': 'Saved {count} records.',
+  'backup.sheetsSoon': 'Backup to your own Google Sheet is coming in a later version.',
+  'lang.label': 'Language',
+  'err.date': 'Enter a valid date.',
+  'err.number': 'Enter a valid number.',
+  'err.tooLong': 'One of the text fields is too long.',
+  'err.required': 'Fill in the required fields.',
+  'err.choice': 'Choose one of the options.',
+  'err.file': 'This file is not a Shamba Zetu backup or log.',
+  'err.save': 'Could not save. Try again.',
+};
+
+export type Key = keyof typeof en;
+
+const sw: Record<Key, string> = {
+  'app.tagline': 'Kumbukumbu za shamba lako, kwenye simu yako',
+  'nav.home': 'Mwanzo',
+  'nav.milk': '+ Maziwa',
+  'nav.feed': '+ Chakula',
+  'nav.animal': '+ Tukio la mnyama',
+  'nav.expense': '+ Gharama',
+  'nav.dashboard': 'Muhtasari',
+  'nav.backup': 'Hifadhi na faili',
+  'home.weekMilk': 'Maziwa, siku 7 zilizopita',
+  'home.monthFeed': 'Gharama ya chakula, mwezi huu',
+  'home.hint': 'Chagua unachotaka kurekodi. Kumbukumbu zinabaki kwenye simu hii, hata bila mtandao.',
+  'field.date': 'Tarehe',
+  'field.session': 'Wakati wa kukamua',
+  'field.litres': 'Lita',
+  'field.notes': 'Maelezo (si lazima)',
+  'field.feedType': 'Aina ya chakula',
+  'field.feedTypeHint': 'mf. Dairy meal, nyasi kavu',
+  'field.quantityKg': 'Kiasi (kg)',
+  'field.costKes': 'Gharama (KES)',
+  'field.animal': 'Jina au namba ya mnyama',
+  'field.eventType': 'Tukio',
+  'field.details': 'Maelezo',
+  'field.amountKesOptional': 'Gharama au mapato (KES, si lazima)',
+  'field.category': 'Aina',
+  'field.description': 'Maelezo',
+  'field.amountKes': 'Kiasi (KES)',
+  'opt.Morning': 'Asubuhi',
+  'opt.Afternoon': 'Mchana',
+  'opt.Evening': 'Jioni',
+  'opt.Birth': 'Kuzaliwa',
+  'opt.Death': 'Kifo',
+  'opt.Sale': 'Mauzo',
+  'opt.Purchase': 'Ununuzi',
+  'opt.Illness': 'Ugonjwa',
+  'opt.Vaccination': 'Chanjo',
+  'opt.Vet': 'Daktari wa mifugo',
+  'opt.Labor': 'Vibarua',
+  'opt.Transport': 'Usafiri',
+  'opt.Utilities': 'Maji na umeme',
+  'opt.Other': 'Nyingine',
+  'title.milk': 'Uzalishaji wa maziwa',
+  'title.feed': 'Kumbukumbu ya chakula',
+  'title.animal': 'Tukio la mnyama',
+  'title.expense': 'Gharama ya shamba',
+  'action.save': 'Hifadhi',
+  'action.saving': 'Inahifadhi…',
+  'action.back': 'Rudi mwanzo',
+  'saved': 'Imehifadhiwa kwenye simu hii.',
+  'dash.milk30': 'Maziwa kwa siku, siku 30 (lita)',
+  'dash.feed30': 'Chakula kwa siku, siku 30 (kg)',
+  'dash.expenses': 'Gharama za karibuni',
+  'dash.none': 'Bado hakuna gharama zilizorekodiwa.',
+  'backup.title': 'Hifadhi na faili',
+  'backup.why': 'Kumbukumbu zako ziko kwenye simu hii. Hifadhi nakala mara kwa mara, ili simu ikipotea usipoteze kumbukumbu.',
+  'backup.json': 'Hifadhi nakala kamili (JSON)',
+  'backup.csv': 'Hifadhi kama jedwali (CSV)',
+  'backup.import': 'Fungua faili ya nakala au jedwali',
+  'backup.imported': 'Kumbukumbu {added} zimeingizwa. {skipped} zimerukwa.',
+  'backup.exported': 'Kumbukumbu {count} zimehifadhiwa.',
+  'backup.sheetsSoon': 'Kuhifadhi kwenye Google Sheet yako kutakuja katika toleo lijalo.',
+  'lang.label': 'Lugha',
+  'err.date': 'Weka tarehe sahihi.',
+  'err.number': 'Weka namba sahihi.',
+  'err.tooLong': 'Mojawapo ya maandishi ni marefu mno.',
+  'err.required': 'Jaza sehemu zinazohitajika.',
+  'err.choice': 'Chagua mojawapo ya chaguo.',
+  'err.file': 'Faili hii si nakala ya Shamba Zetu.',
+  'err.save': 'Imeshindikana kuhifadhi. Jaribu tena.',
+};
+
+const dicts: Record<Lang, Record<Key, string>> = { en, sw };
+
+let lang: Lang = (localStorage.getItem('sz.lang') as Lang) || (navigator.language?.startsWith('sw') ? 'sw' : 'en');
+
+export function getLang(): Lang {
+  return lang;
+}
+
+export function setLang(l: Lang): void {
+  lang = l;
+  localStorage.setItem('sz.lang', l);
+  document.documentElement.lang = l;
+}
+
+export function t(key: Key | string, vars?: Record<string, string | number>): string {
+  let s = dicts[lang][key as Key] ?? en[key as Key] ?? key;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, String(v));
+  return s;
+}
