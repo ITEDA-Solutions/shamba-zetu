@@ -49,6 +49,7 @@ td.num { text-align: right; white-space: nowrap; }
 .wide { grid-column: 1 / -1; }
 .danger { background: var(--error); color: #fff; }
 .notice { border-color: #d99a37; background: #fff8ec; }
+.panel > p:first-child { margin-top: 0; }
 .notice p { margin: 0 0 4px; }
 .records { list-style: none; padding: 0; margin: 8px 0 0; }
 .records li { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }

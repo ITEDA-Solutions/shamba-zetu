@@ -28,7 +28,7 @@ export function Home({ onBackup }: { onBackup: () => void }) {
       setTotals({
         milk: days.filter((d) => d.date >= weekFrom).reduce((s, d) => s + d.milkLitres, 0),
         feedCost: days.filter((d) => d.date >= monthStart).reduce((s, d) => s + d.feedCostKes, 0),
-        any: days.length > 0,
+        any: days.some((d) => d.milkLitres > 0 || d.feedKg > 0 || d.expenseKes > 0),
       });
     });
     getMeta<string>('lastBackup').then((iso) => setLastBackup(daysSince(iso)));
