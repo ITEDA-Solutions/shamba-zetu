@@ -148,6 +148,7 @@ const en = {
   'err.required': 'Fill in the required fields.',
   'err.choice': 'Choose one of the options.',
   'err.file': 'This file is not a Shamba Zetu backup or log.',
+  'err.tooBig': 'This file is too big to be a Shamba Zetu backup.',
   'err.save': 'Could not save. Try again.',
 };
 
@@ -298,6 +299,7 @@ const sw: Record<Key, string> = {
   'err.required': 'Jaza sehemu zinazohitajika.',
   'err.choice': 'Chagua mojawapo ya chaguo.',
   'err.file': 'Faili hii si nakala ya Shamba Zetu.',
+  'err.tooBig': 'Faili hii ni kubwa mno kuwa nakala ya Shamba Zetu.',
   'err.save': 'Imeshindikana kuhifadhi. Jaribu tena.',
 };
 

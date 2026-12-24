@@ -20,8 +20,11 @@ jobs:
       - run: npm ci
       - run: npm run ci
         env:
-          # Receiver for the opt-in user count (docs/counting.md). Empty means the app never asks or sends.
-          VITE_COUNT_URL: ${{ vars.COUNT_URL }}
+          # Receiver for the opt-in user count (docs/counting.md): ITEDA's Apps Script bound to the
+          # "Shamba Zetu counts" Sheet. It is public in the built app anyway, so it is kept here where
+          # anyone can see where counts go. A COUNT_URL repository variable overrides it; delete both
+          # to stop counting.
+          VITE_COUNT_URL: ${{ vars.COUNT_URL || 'https://script.google.com/macros/s/AKfycbzWtpgsq3IRmqD97OuImi_V16tNFZ8I4wzGg5uBPoG7GvjGeE4BS1xJo4tdlIgXywjx/exec' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
