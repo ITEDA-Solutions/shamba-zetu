@@ -18,14 +18,14 @@ Then:
 3. Tap **Open and install the app**.
 4. On the app's first screen, tap **Install the app**, then **Install**. If there is no such button, open the Chrome menu (⋮) and tap **Install app** or **Add to Home screen**.
 5. Find the green **Shamba Zetu** icon on the home screen and open it.
-6. Choose the language (English or Kiswahili) at the top right.
-7. Save one practice milk record together, open **My records** to see it, then delete it.
-8. Show the farmer **Backup and files**: tap **Save full backup (JSON)** and send the file to themselves on WhatsApp. Ask them to do this once a week. The home screen reminds them.
+6. On first opening, choose the language, type the farm name and the milk price per litre (or tap **Skip for now**).
+7. Save one practice milk record together with **Record milk**. Show **Undo** on the Saved screen, then open **Records** to see it and show that tapping it lets you change it.
+8. Show the farmer the backup button at the top of the app: tap it, then **Send a backup (WhatsApp or file)**, and send the file to themselves on WhatsApp. Ask them to do this once a week. The button turns orange after 7 days.
 9. Turn the network off and save a record, to show it works offline.
 
-Moving a farmer from the old Google Sheet version: in the old Sheet, download each tab (Milk, Feed, Animal events, Expenses) as CSV, then in the new app open **Backup and files** and tap **Open a backup or spreadsheet file** for each one. Importing the same file twice does not make duplicates.
+Moving a farmer from the old Google Sheet version: in the old Sheet, download each tab (Milk, Feed, Animal events, Expenses) as CSV, then in the new app open the backup button at the top and tap **Restore from a backup file** for each one. Importing the same file twice does not make duplicates.
 
-Things that delete the records: clearing Chrome's data or storage, uninstalling Chrome, or resetting the phone. A backup file restores them on any phone with **Open a backup or spreadsheet file**.
+Things that delete the records: clearing Chrome's data or storage, uninstalling Chrome, or resetting the phone. A backup file restores them on any phone with **Restore from a backup file**.
 
 ## Kwa mkulima (Kiswahili)
 
@@ -33,10 +33,10 @@ Things that delete the records: clearing Chrome's data or storage, uninstalling 
 2. Ukiufungua ndani ya WhatsApp, gusa menyu (⋮) kisha **Open in Chrome**.
 3. Gusa **Open and install the app**.
 4. Gusa **Sakinisha programu**, kisha **Install**. Kama hakuna kitufe hicho, fungua menyu ya Chrome (⋮) kisha gusa **Install app** au **Add to Home screen**.
-5. Fungua **Shamba Zetu** kutoka skrini ya simu. Chagua **Kiswahili** juu kulia.
-6. Kurekodi: gusa **+ Maziwa**, **+ Chakula**, **+ Tukio la mnyama** au **+ Gharama**, jaza, kisha **Hifadhi**.
-7. Ukikosea: fungua **Kumbukumbu zangu**, gusa **Futa** mara mbili, kisha iweke upya.
-8. Kila wiki: fungua **Hifadhi na faili**, gusa **Hifadhi nakala kamili (JSON)**, na ujitumie faili kwenye WhatsApp.
+5. Fungua **Shamba Zetu** kutoka skrini ya simu. Chagua **Kiswahili**, andika jina la shamba na bei ya lita ya maziwa (au gusa **Ruka kwa sasa**).
+6. Kurekodi: gusa **Rekodi maziwa**, **Chakula**, **Mnyama** au **Gharama**, jaza, kisha **Hifadhi**.
+7. Ukikosea: gusa **Tendua** mara baada ya kuhifadhi, au fungua **Kumbukumbu** na uguse kumbukumbu ili uibadilishe.
+8. Kila wiki: gusa kitufe cha nakala juu ya programu, kisha **Tuma nakala (WhatsApp au faili)**, na ujitumie faili kwenye WhatsApp.
 
 Inafanya kazi bila mtandao. Usifute data ya Chrome, kwa sababu hiyo inafuta kumbukumbu.
 

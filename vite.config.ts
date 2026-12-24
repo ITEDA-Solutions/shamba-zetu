@@ -43,7 +43,7 @@ export default defineConfig({
   base: './',
   publicDir: 'public',
   plugins: [preact(), serviceWorker()],
-  define: { __APP_VERSION__: JSON.stringify(version) },
+  define: { __APP_VERSION__: JSON.stringify(version), __COUNT_URL__: JSON.stringify(process.env.VITE_COUNT_URL ?? '') },
   build: {
     outDir: '../dist/app',
     emptyOutDir: true,

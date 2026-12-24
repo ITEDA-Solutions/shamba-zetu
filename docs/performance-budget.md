@@ -2,10 +2,10 @@
 
 Shamba Zetu must open and save a record instantly on an entry-level Android phone with 2 GB of RAM. These budgets are enforced by `npm run check:size` in CI, or checked by hand before each release.
 
-| Measure | Budget | Check | Today (v0.2) |
+| Measure | Budget | Check | Today (v0.3) |
 | --- | --- | --- | --- |
-| JavaScript on first load | under 50 KB gzip | `npm run check:size` (CI) | about 15 KB |
-| Whole app cached for offline | under 250 KB gzip | `npm run check:size` (CI) | about 19 KB |
+| JavaScript on first load | under 50 KB gzip | `npm run check:size` (CI) | about 22 KB |
+| Whole app cached for offline | under 250 KB gzip | `npm run check:size` (CI) | about 27 KB |
 | Ready to use on a slow phone | under 3 s | Lighthouse mobile test (slows the CPU 4 times) | not measured yet |
 | Memory while recording | under 50 MB JS heap | Chrome DevTools on a real 2 GB phone, each release | not measured yet |
 
@@ -16,7 +16,7 @@ Shamba Zetu must open and save a record instantly on an entry-level Android phon
 - Charts are plain SVG drawn by our own code; no chart library.
 - System fonts, one icon, no images, no animations that loop.
 - Uncontrolled form inputs, so typing doesn't re-render the screen.
-- A `daily` summary row per day, updated on save, so the home screen and dashboard read at most 31 small rows.
+- A `daily` summary row per day, updated on save, so the Today screen and Report read at most 31 small rows.
 - The service worker is about 40 lines and hand-written; no Workbox.
 - Google sign-in and Sheets code (later) load only when the farmer taps Back up.
 - No background sync, polling or timers.

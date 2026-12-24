@@ -7,7 +7,7 @@ ITEDA GitHub repo ──build──▶ static files (GitHub Pages and the ITEDA 
                                    │ installed once from a link
                                    ▼
                      Farmer's phone: the installed app
-     forms and dashboard ─▶ records in IndexedDB ─▶ backup adapters
+     forms and Report   ─▶ records in IndexedDB ─▶ backup adapters
                                                      ├─ export file (CSV, JSON)       v0.1
                                                      ├─ farmer's own Google Sheet     next
                                                      └─ self-hosted sync server       later
