@@ -25,10 +25,10 @@ Shamba Zetu keeps every record on the farmer's phone and has no server. To know 
 2. In the Sheet, open **Extensions › Apps Script**, delete the sample code and paste in `tools/count-receiver/Code.gs`. Save.
 3. Click **Deploy › New deployment**, choose **Web app**, set **Execute as: Me** and **Who has access: Anyone**, then **Deploy** and allow access. Google's permission screen must list only **"View and manage spreadsheets that this application has been installed in"**. If it asks for more (all your spreadsheets, Drive, sharing), stop: the `/** @OnlyCurrentDoc */` line at the top of the script is missing.
 4. Copy the web app URL (it ends in `/exec`).
-5. In the GitHub repository, open **Settings › Secrets and variables › Actions › Variables** and add a variable named `COUNT_URL` with that URL.
-6. Run the **Deploy to GitHub Pages** workflow again (or push to `main`). From then on the live app asks farmers and the Sheet fills with rows.
+5. Put that URL in `.github/workflows/pages.yml` as the `VITE_COUNT_URL` fallback (ITEDA's own receiver is already there), or, for a fork, add a repository variable named `COUNT_URL` under **Settings › Secrets and variables › Actions › Variables**, which takes priority.
+6. Push to `main` (or run the **Deploy to GitHub Pages** workflow). From then on the live app asks farmers and the Sheet fills with rows.
 
-To stop counting, delete the `COUNT_URL` variable and deploy again; the app then stops asking and sending.
+To stop counting, remove the URL from `pages.yml` (and any `COUNT_URL` variable) and deploy again; the app then stops asking and sending.
 
 ## Security of the receiver
 
