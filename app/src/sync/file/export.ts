@@ -1,6 +1,7 @@
 import { allRecords, mergeRecords, setMeta } from '../../db/db';
 import { SCHEMA_VERSION, type FarmRecord, type RecordType } from '../../records/types';
 import { fromCsv, toCsv } from './csv';
+import { cleanRecord, MAX_IMPORT_BYTES, validId, validStamp } from './clean';
 
 const TYPES: RecordType[] = ['milk', 'feed', 'animal', 'expense'];
 
@@ -47,20 +48,33 @@ export interface ImportResult {
 
 /** Imports a Shamba Zetu JSON backup, or one CSV log (Shamba Zetu or MVP Sheet tab). */
 export async function importFile(file: File): Promise<ImportResult> {
+  if (file.size > MAX_IMPORT_BYTES) throw new Error('err.tooBig');
   const text = await file.text();
   if (file.name.toLowerCase().endsWith('.json')) {
-    const data = JSON.parse(text) as { format?: string; records?: FarmRecord[] };
-    if (data.format !== 'shamba-zetu' || !Array.isArray(data.records)) throw new Error('err.file');
-    const valid = data.records.filter((r) => TYPES.includes(r.type) && typeof r.id === 'string' && typeof r.updatedAt === 'string');
+    let data: { format?: string; records?: unknown[] };
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error('err.file');
+    }
+    if (data?.format !== 'shamba-zetu' || !Array.isArray(data.records)) throw new Error('err.file');
+    // Every record is checked like a form entry; anything wrong is skipped, never stored.
+    const valid = data.records.map((r) => cleanRecord(r)).filter((r): r is FarmRecord => r !== null);
     return { added: await mergeRecords(valid), skipped: data.records.length - valid.length };
   }
   const parsed = fromCsv(text);
   if (!parsed) throw new Error('err.file');
   const records: FarmRecord[] = [];
+  let skipped = parsed.skipped;
   for (const [i, { input, sync }] of parsed.inputs.entries()) {
+    // Sync fields from a file decide which copy wins a merge, so they must be well formed.
+    if ((sync.id && !validId(sync.id)) || (sync.updatedAt && !validStamp(sync.updatedAt)) || (sync.createdAt && !validStamp(sync.createdAt))) {
+      skipped++;
+      continue;
+    }
     // MVP Sheet rows have no ids: derive a stable one from the row, so importing
     // the same file twice changes nothing.
-    const id = sync.id ?? (await stableId(`${parsed.type}|${i}|${JSON.stringify(input)}`));
+    const id = (sync.id && validId(sync.id)) || (await stableId(`${parsed.type}|${i}|${JSON.stringify(input)}`));
     const stamp = sync.updatedAt ?? `${input.date}T00:00:00.000Z`;
     records.push({
       ...input,
@@ -68,11 +82,11 @@ export async function importFile(file: File): Promise<ImportResult> {
       createdAt: sync.createdAt ?? stamp,
       updatedAt: stamp,
       deleted: sync.deleted === 'true',
-      deviceId: sync.deviceId ?? 'import',
+      deviceId: (sync.deviceId ?? 'import').slice(0, 64),
       schemaVersion: SCHEMA_VERSION,
     } as FarmRecord);
   }
-  return { added: await mergeRecords(records), skipped: parsed.skipped };
+  return { added: await mergeRecords(records), skipped };
 }
 
 /** UUID-shaped id from a SHA-256 of the text. */

@@ -48,7 +48,7 @@ export const LOGS: Record<RecordType, ColumnMap> = {
 function cell(v: string | number | boolean): string {
   const s = String(v);
   // Quote when needed; prefix formula-like text so spreadsheets don't run it.
-  const safe = /^[=+\-@]/.test(s) && !/^-?\d/.test(s) ? `'${s}` : s;
+  const safe = /^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s) ? `'${s}` : s;
   return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 

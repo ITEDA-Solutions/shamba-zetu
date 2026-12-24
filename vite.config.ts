@@ -38,11 +38,45 @@ self.addEventListener('fetch', (e) => {
   };
 }
 
+/**
+ * Adds a Content Security Policy to the built app: only our own scripts run, and the
+ * only place the app may send anything is the opt-in count receiver, when one is set.
+ * GitHub Pages can't send headers, so it goes in a meta tag.
+ */
+function contentSecurityPolicy(): Plugin {
+  const count = process.env.VITE_COUNT_URL ?? '';
+  const connect = ["'self'"];
+  if (count) {
+    const u = new URL(count);
+    if (u.protocol !== 'https:') throw new Error('VITE_COUNT_URL must be an https address');
+    connect.push(u.origin);
+    // Apps Script answers a web app request with a redirect to this host.
+    if (u.hostname === 'script.google.com') connect.push('https://script.googleusercontent.com');
+  }
+  const policy = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    `connect-src ${connect.join(' ')}`,
+    "manifest-src 'self'",
+    "worker-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'none'",
+  ].join('; ');
+  return {
+    name: 'shamba-zetu-csp',
+    apply: 'build',
+    transformIndexHtml: (html) => html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`),
+  };
+}
+
 export default defineConfig({
   root: 'app',
   base: './',
   publicDir: 'public',
-  plugins: [preact(), serviceWorker()],
+  plugins: [preact(), serviceWorker(), contentSecurityPolicy()],
   define: { __APP_VERSION__: JSON.stringify(version), __COUNT_URL__: JSON.stringify(process.env.VITE_COUNT_URL ?? '') },
   build: {
     outDir: '../dist/app',
