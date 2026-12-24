@@ -79,6 +79,26 @@ export async function addRecord(input: RecordInput): Promise<FarmRecord> {
   return record;
 }
 
+/** Changes a saved record in place: same id, newer updatedAt. Returns the record as it was before. */
+export async function updateRecord(id: string, input: RecordInput): Promise<FarmRecord | undefined> {
+  const d = await db();
+  const before = await d.get('records', id);
+  if (!before) return undefined;
+  await d.put('records', { ...before, ...input, updatedAt: new Date().toISOString() } as FarmRecord);
+  await refreshDay(input.date);
+  if (before.date !== input.date) await refreshDay(before.date);
+  return before;
+}
+
+/** Puts an earlier copy of a record back (undo of a change), stamped as the newest version. */
+export async function restoreRecord(before: FarmRecord): Promise<void> {
+  const d = await db();
+  const now = await d.get('records', before.id);
+  await d.put('records', { ...before, updatedAt: new Date().toISOString() });
+  await refreshDay(before.date);
+  if (now && now.date !== before.date) await refreshDay(now.date);
+}
+
 /** Soft-deletes a record so the deletion can travel to backups too. */
 export async function deleteRecord(id: string): Promise<void> {
   const d = await db();

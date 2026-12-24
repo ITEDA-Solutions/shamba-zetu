@@ -1,0 +1,35 @@
+# Counting users (opt-in)
+
+Shamba Zetu keeps every record on the farmer's phone and has no server. To know how many people install and keep using it, the app has one optional count. It is built to tell ITEDA numbers, never who anyone is.
+
+## What the app does
+
+- **Off by default in the code.** A build only counts when it is built with a receiver address in `VITE_COUNT_URL`. Without one, the app never asks and never sends anything.
+- **Asks first.** On first run (or once on the Today screen for farmers who already had the app), it asks: may we count you? No means nothing is ever sent. The farmer can change the answer under More.
+- **Sends at most two kinds of message**, as a few hundred bytes of text:
+  - `install`: once, the first time the app is opened from the home-screen icon.
+  - `active`: at most once a week while the app is used.
+- **Each message holds only** the event name, the app version and the ISO week (for example `{"e":"active","v":"0.3.0","w":"2026-W52"}`). No device id, name, phone number, location or records.
+- **Offline is fine.** If there is no network, nothing is sent and the app tries again next time it opens.
+- The code is in `app/src/count/` and loads only when a receiver is set, so it adds nothing to builds without one.
+
+## Limits of the numbers
+
+- It counts only from version 0.3.0, and only farmers who said yes.
+- A reinstall, or a second phone, counts again.
+- `active` per week is the useful number: it shows how many phones were used that week.
+
+## Setting up the receiver (about 10 minutes, free)
+
+1. Create a Google Sheet in the ITEDA Google account, for example "Shamba Zetu counts".
+2. In the Sheet, open **Extensions › Apps Script**, delete the sample code and paste in `tools/count-receiver/Code.gs`. Save.
+3. Click **Deploy › New deployment**, choose **Web app**, set **Execute as: Me** and **Who has access: Anyone**, then **Deploy** and allow access.
+4. Copy the web app URL (it ends in `/exec`).
+5. In the GitHub repository, open **Settings › Secrets and variables › Actions › Variables** and add a variable named `COUNT_URL` with that URL.
+6. Run the **Deploy to GitHub Pages** workflow again (or push to `main`). From then on the live app asks farmers and the Sheet fills with rows.
+
+To stop counting, delete the `COUNT_URL` variable and deploy again; the app then stops asking and sending.
+
+## Privacy note for the app's users
+
+What we tell farmers in the app: "If you agree, the phone sends one small message to ITEDA when the app is installed, and once a week while you use it. We never send your name, phone number, location or any farm records." Keep this text true whenever the code changes. Check with a lawyer before a wide rollout under Kenya's Data Protection Act, 2019.
